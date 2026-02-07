@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR PRO - Gjeneratori Profesional i Kodeve QR</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a2a6c">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/241/241528.png">
+    <link rel="stylesheet" href="code.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-nav">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#"><i class="fas fa-qrcode me-2 text-info"></i>QR PRO</a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0"> <li class="nav-item">
+                    <a href="#generator-section" class="nav-link px-3">Gjeneratori</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#how-it-works" class="nav-link px-3">Si funksionon</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero-section text-center text-white">
+        <div class="container">
+            <span class="badge rounded-pill bg-info text-dark mb-3 px-3 py-2">Versioni 2.0 Pro</span>
+            <h1 class="display-3 fw-bold mb-3">QR Kode për Biznesin Tuaj</h1>
+            <p class="lead mb-5 opacity-75">Krijoni kode QR të personalizuara me logo, ngjyra dhe cilësi maksimale 4K.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#generator-section" class="btn btn-light btn-lg px-5 py-3 fw-bold rounded-pill shadow-lg">Krijo Tani</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="generator-section" class="py-5">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-lg-7">
+                    <div class="qr-card shadow-lg p-4 p-md-5 h-100">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-box bg-primary-light me-3">
+                                <i class="fas fa-cog text-primary"></i>
+                            </div>
+                            <h3 class="fw-bold mb-0">Konfigurimi</h3>
+                        </div>
+
+                        <ul class="nav nav-pills mb-4 bg-light p-2 rounded-pill" id="qrTypes">
+                            <li class="nav-item flex-fill">
+                                <button class="nav-link active rounded-pill w-100" data-type="text"><i class="fas fa-link me-2"></i>URL/Tekst</button>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <button class="nav-link rounded-pill w-100" data-type="wifi"><i class="fas fa-wifi me-2"></i>WiFi</button>
+                            </li>
+                            <li class="nav-item flex-fill">
+                                <button class="nav-link rounded-pill w-100" data-type="vcard"><i class="fas fa-address-card me-2"></i>V-Card</button>
+                            </li>
+                        </ul>
+
+                        <div class="mb-4">
+                            <label class="form-label">Përmbajtja e QR Kodit</label>
+                            <textarea id="text-input" class="form-control" rows="2" placeholder="Shkruani linkun ose tekstin këtu..."></textarea>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Ngjyra e Kodit</label>
+                                <input type="color" id="color-dark" class="form-control form-control-color w-100" value="#000000">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Ngjyra e Sfondit</label>
+                                <input type="color" id="color-light" class="form-control form-control-color w-100" value="#ffffff">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label d-flex justify-content-between">
+                                Rezolucioni i Shkarkimit: <span id="size-value" class="badge bg-primary">500px</span>
+                            </label>
+                            <input type="range" id="size-slider" class="form-range" min="100" max="3000" step="50" value="500">
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Shto Logo (PNG/JPG)</label>
+                                <input type="file" id="logo-input" class="form-control" accept="image/*">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Formati</label>
+                                <select id="download-format" class="form-select">
+                                    <option value="image/png">PNG (Transparente)</option>
+                                    <option value="image/jpeg">JPEG (Me Sfond)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="qr-card shadow-lg p-4 p-md-5 text-center h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="fw-bold mb-4">Preview</h4>
+                            <div id="qrcode-container" class="position-relative border rounded-4 bg-light d-flex align-items-center justify-content-center" style="min-height: 300px;">
+                                <div id="qr-loader" class="spinner-border text-primary position-absolute d-none" role="status"></div>
+                                
+                                <div id="qrcode">
+                                    <div class="text-muted small">
+                                        <i class="fas fa-qrcode d-block mb-3" style="font-size: 3rem; opacity: 0.2;"></i>
+                                        Duke pritur për të dhëna...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button id="download-btn" class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow" style="display: none;">
+                                <i class="fas fa-cloud-download-alt me-2"></i> SHKARKO KODIN HD
+                            </button>
+                            <p class="small text-muted mt-3"><i class="fas fa-shield-alt me-1"></i> Kod i sigurt dhe i skanueshëm</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-5 bg-white-opacity-10">
+        <div class="container py-5 text-center text-white">
+            <h2 class="fw-bold mb-5">Procesi Profesional</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="step-card p-4">
+                        <div class="step-number shadow">1</div>
+                        <h5 class="fw-bold mt-3">Konfiguro</h5>
+                        <p class="small opacity-75">Zgjidhni llojin e të dhënave dhe vendosni parametrat tuaj.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card p-4">
+                        <div class="step-number shadow">2</div>
+                        <h5 class="fw-bold mt-3">Dizajno</h5>
+                        <p class="small opacity-75">Personalizoni ngjyrat dhe shtoni logon për identitet vizual.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card p-4">
+                        <div class="step-number shadow">3</div>
+                        <h5 class="fw-bold mt-3">Eksporto</h5>
+                        <p class="small opacity-75">Shkarkoni skedarin në rezolucion deri në 3000px për printim.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <footer class="py-5 text-center text-white border-top border-light border-opacity-10">
+    <div class="container">
+        <div class="mb-4">
+            <a href="https://www.facebook.com/ensar.gashi.940" class="text-white mx-3 text-decoration-none"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="https://wa.me/38349200528" target="_blank" class="text-white mx-3 text-decoration-none">
+    <i class="fab fa-whatsapp fa-lg"></i>
+</a>
+ <a href="https://www.linkedin.com/in/ensar-gashi/" class="text-white mx-3 text-decoration-none"><i class="fab fa-linkedin fa-lg"></i></a>
+        </div>
+        
+        <p class="mb-0 opacity-75">
+            &copy; 2026 QR PRO GENERATOR. Të gjitha të drejtat e rezervuara.
+        </p>
+        <p class="small mt-2">
+            Developed by 
+            <a href="https://ensargashi.com" target="_blank" class="developer-link">Ensar Gashi</a>
+        </p>
+    </div>
+</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="code.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
